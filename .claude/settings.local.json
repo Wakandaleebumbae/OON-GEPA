@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(find:*)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(claude mcp add filesystem npx:*)",
+      "Bash(claude mcp add git npx -y @modelcontextprotocol/server-git .)",
+      "Bash(claude mcp add:*)",
+      "mcp__filesystem__create_directory",
+      "mcp__filesystem__write_file",
+      "Bash(ls:*)",
+      "Bash(claude mcp:*)",
+      "Bash(npm install:*)",
+      "Bash(uvx serena:*)",
+      "mcp__filesystem__list_directory",
+      "mcp__filesystem__read_text_file",
+      "mcp__filesystem__read_multiple_files",
+      "WebFetch(domain:woodria.co.kr)",
+      "WebFetch(domain:www.bauhausdoma.co.kr)",
+      "mcp__filesystem__list_directory_with_sizes",
+      "WebFetch(domain:smartstore.naver.com)",
+      "Bash(npm run dev:*)",
+      "Bash(npm run:*)",
+      "WebSearch",
+      "WebFetch(domain:www.ohyaohyat.com)",
+      "WebFetch(domain:www.bylumi.co.kr)",
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)",
+      "Bash(source:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "WebFetch(domain:hummingtable.co.kr)",
+      "WebFetch(domain:yyrptc.or.kr)",
+      "WebFetch(domain:m.carnamall.com)",
+      "Bash(tree:*)"
+    ],
+    "deny": []
+  }
+}
