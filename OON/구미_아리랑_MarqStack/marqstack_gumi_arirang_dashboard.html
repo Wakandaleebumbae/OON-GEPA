@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>구미 아리랑 — MarqStack Growth Sprint 대시보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --surface2: #243044;
+  --gold: #e8c547;
+  --gold-dim: rgba(232, 197, 71, 0.15);
+  --text: #e8edf5;
+  --muted: #8b9cb3;
+  --accent: #c45c5c;
+  --line: rgba(232, 197, 71, 0.25);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.sidebar { position: relative; height: auto; }
+}
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, #121a26 0%, #0d1218 100%);
+  border-right: 1px solid var(--line);
+}
+nav.sidebar h1 {
+  font-family: "Noto Serif KR", serif;
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+  line-height: 1.35;
+}
+nav.sidebar .meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.35rem;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s;
+}
+nav.sidebar a:hover {
+  background: var(--gold-dim);
+  border-color: var(--line);
+}
+nav.sidebar a .agent {
+  display: block;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--gold);
+}
+nav.sidebar a .sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.hero {
+  padding: 2.5rem 2rem 1.5rem;
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(232, 197, 71, 0.12), transparent),
+    linear-gradient(135deg, #1a2332, #0f1419);
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+.hero .tagline {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 42rem;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.kpi .num {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--gold);
+}
+.kpi .lbl {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.timeline span {
+  background: var(--surface2);
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+main { padding-bottom: 4rem; }
+section.panel {
+  margin: 1.5rem 2rem;
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.panel-head {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+}
+.panel-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.markdown-body h1 { font-size: 1.15rem; margin: 0 0 1rem; color: var(--gold); }
+.markdown-body h2 { font-size: 1.05rem; margin: 1.25rem 0 0.75rem; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; }
+.markdown-body h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; color: #c8d4e6; }
+.markdown-body p { margin: 0.65rem 0; font-size: 0.92rem; color: #c5d0e0; }
+.markdown-body ul { margin: 0.5rem 0; padding-left: 1.25rem; }
+.markdown-body li { margin: 0.35rem 0; font-size: 0.92rem; }
+.markdown-body hr { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.markdown-body th, .markdown-body td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+.markdown-body th {
+  background: var(--surface2);
+  color: var(--gold);
+}
+.markdown-body td { color: #b8c5d8; }
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+  </style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+  <h1>구미 아리랑<br>MarqStack</h1>
+  <div class="meta">11 에이전트 Growth Sprint 산출물<br>스크롤 또는 목차로 이동</div>
+<a href="#sec-01"><span class="agent">MarketPulse</span><span class="sub">브랜드·시장 진단</span></a><a href="#sec-02"><span class="agent">BuildForge</span><span class="sub">체험·상품 로드맵</span></a><a href="#sec-03"><span class="agent">StoryLab</span><span class="sub">스토리·메시지</span></a><a href="#sec-04"><span class="agent">GrowthSpark</span><span class="sub">SNS·프로모션</span></a><a href="#sec-05"><span class="agent">PriceQuant</span><span class="sub">가격·수익</span></a><a href="#sec-06"><span class="agent">LiveCast</span><span class="sub">라이브·연출</span></a><a href="#sec-07"><span class="agent">PersonaLab</span><span class="sub">페르소나 시뮬</span></a><a href="#sec-08"><span class="agent">JourneyMap</span><span class="sub">고객 여정 CX</span></a><a href="#sec-09"><span class="agent">RecallAI</span><span class="sub">브랜드 기억</span></a><a href="#sec-10"><span class="agent">SyncOps</span><span class="sub">통합 실행</span></a><a href="#sec-11"><span class="agent">Nexus</span><span class="sub">최종 통합 전략</span></a>
+</nav>
+<div>
+<header class="hero">
+  <h1>금오산 바람에 실린, 구미 사람의 아리랑</h1>
+  <p class="tagline">지역 무형문화 IP를 관광·디지털·상품으로 확장하기 위한 MarqStack 통합 전략입니다. 좌측 목차에서 에이전트별 상세를 확인하세요.</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">11</div><div class="lbl">에이전트 스쿼드</div></div>
+    <div class="kpi"><div class="num">+30%</div><div class="lbl">인지 목표 (검색·태그)</div></div>
+    <div class="kpi"><div class="num">500</div><div class="lbl">UGC 건수 목표</div></div>
+    <div class="kpi"><div class="num">NPS +25</div><div class="lbl">만족 지표</div></div>
+  </div>
+  <div class="timeline">
+    <span>Q1 진단·콘텐츠</span>
+    <span>Q2 키트·라이브</span>
+    <span>Q3 축제 연계</span>
+    <span>Q4 리포트·멤버십</span>
+  </div>
+</header>
+<main>
+<section id="sec-01" class="panel"><div class="panel-head"><span class="badge">MarketPulse</span><h2>브랜드·시장 진단</h2></div><div class="panel-body markdown-body"><h1>MarketPulse — 구미 아리랑 브랜드·시장 진단</h1>
+<h2>1. 진단 개요</h2>
+<p>구미 아리랑은 디지털구미문화대전 등에 기록된 <strong>향토 무형문화 자산</strong>으로, 전국 단위에서의 <strong>상위 아리랑 계열 IP</strong>(정선·영천 등) 대비 인지 채널이 분산되어 있음.</p>
+<p>본 진단은 관광·축제·디지털 콘텐츠 관점에서 현재 포지션과 기회를 정리함.</p>
+<h2>2. 브랜드 현황</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>핵심 가치</td><td>한민요의 서사, 공동체 정서, 금오산권·구미 정체성</td></tr>
+<tr><td>인지 경로</td><td>지역 문화 행사, 학교·교육, 디지털 아카이브 검색</td></tr>
+<tr><td>리스크</td><td>아리랑이라는 <strong>공통 명칭</strong>으로 차별 메시지 희석</td></tr>
+</tbody></table></div>
+<h2>3. 경쟁·벤치마킹</h2>
+<ul>
+<li><strong>정선 아리랑</strong>: 유네스코 등재·축제 브랜드로 강한 상징성</li>
+<li><strong>영천 아리랑</strong>: 역사 서사·교육 콘텐츠와 병행</li>
+<li><strong>구미 시티 브랜드</strong>: 구미라면축제 등 <strong>먹거리·K-라면</strong> 이미지가 강함 → 아리랑은 <strong>문화층</strong>에서 보완 재료로 포지셔닝 가능</li>
+</ul>
+<h2>4. SWOT 요약</h2>
+<ul>
+<li><strong>S</strong>: 구미만의 가락·전승 스토리, 금오산·도시 브랜드와의 결합 여지</li>
+<li><strong>W</strong>: 단일 대형 페스티벌 IP 대비 미디어 노출 상대적 열세</li>
+<li><strong>O</strong>: 로컬 크리에이터·숏폼·메타버스 체험 수요</li>
+<li><strong>T</strong>: 타 지역 아리랑 브랜드 선점, 관심 분산</li>
+</ul>
+<h2>5. 전략 시사점</h2>
+<p>1. <strong>&quot;구미 아리랑만의 한 줄&quot;</strong> (멜로디·가사·전승 인물 중 택1 집중)</p>
+<p>2. 구미라면축제·금오산 등 <strong>기존 유입 루트와 연계한 동선 설계</strong></p>
+<p>3. <strong>Z세대용 60초 서사</strong>와 <strong>장년층 정통 해설</strong> 이원 콘텐츠</p>
+<hr>
+<p>*MarketPulse — diagnosis/brand_analysis*</p></div></section><section id="sec-02" class="panel"><div class="panel-head"><span class="badge">BuildForge</span><h2>체험·상품 로드맵</h2></div><div class="panel-body markdown-body"><h1>BuildForge — 구미 아리랑 체험·상품 로드맵</h1>
+<h2>1. 제품 정의</h2>
+<p><strong>핵심 상품</strong>: 「구미 아리랑」을 중심으로 한 <strong>문화 체험 번들</strong>(공연·교육·디지털·굿즈).</p>
+<h2>2. 포트폴리오</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>상품</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>아리랑 미니 공연 패키지</td><td>관광객·기업 행사용 20분 레퍼토리</td></tr>
+<tr><td>P2</td><td>체험 키트</td><td>악기·박자 카드·QR 해설 영상</td></tr>
+<tr><td>P3</td><td>디지털 트윈 콘텐츠</td><td>AR 금오산 뷰 + 민요 내레이션</td></tr>
+</tbody></table></div>
+<h2>3. 개선 과제</h2>
+<ul>
+<li>오프라인 공연 의존도가 높음 → <strong>온디맨드·구독형 오디오</strong>로 확장</li>
+<li>굿즈가 일반 기념품 수준 → <strong>시그니처 패턴·색채</strong> 통일 (RecallAI·StoryLab과 연동)</li>
+</ul>
+<h2>4. 로드맵 (12개월)</h2>
+<ul>
+<li><strong>Q1</strong>: 체험 키트 시제품·파일럿 학교 3곳</li>
+<li><strong>Q2</strong>: 숏폼 시리즈 12편·지역 협업 라이브 2회</li>
+<li><strong>Q3</strong>: 축제 부스·라면축제 연계 부스 동선 테스트</li>
+<li><strong>Q4</strong>: 연간 패스·기부 멤버십 베타</li>
+</ul>
+<hr>
+<p>*BuildForge — product/product_analysis*</p></div></section><section id="sec-03" class="panel"><div class="panel-head"><span class="badge">StoryLab</span><h2>스토리·메시지</h2></div><div class="panel-body markdown-body"><h1>StoryLab — 구미 아리랑 브랜드 스토리·메시지</h1>
+<h2>1. 브랜드 한 줄</h2>
+<p><strong>「금오산 바람에 실린, 구미 사람의 아리랑」</strong></p>
+<h2>2. 스토리 필라</h2>
+<p>1. <strong>뿌리</strong>: 이 땅에서 전승된 가락과 말의 흔적</p>
+<p>2. <strong>오늘</strong>: 일상과 축제 속에서 울려 퍼지는 공동체의 노래</p>
+<p>3. <strong>내일</strong>: 디지털로 이어지는 살아 있는 소리</p>
+<h2>3. 메시지 매트릭스</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>대상</th><th>핵심 메시지</th><th>톤</th></tr></thead>
+<tbody>
+<tr><td>관광객</td><td>하루만 들어도 기억에 남는 구미의 소리</td><td>감성·초대</td></tr>
+<tr><td>청년</td><td>전통을 나만의 플레이리스트로</td><td>유머·리믹스</td></tr>
+<tr><td>기업·도시</td><td>포용과 화합의 상징으로서의 아리랑</td><td>공식·신뢰</td></tr>
+</tbody></table></div>
+<h2>4. 금지어·주의</h2>
+<ul>
+<li>타 지역 아리랑 <strong>비하·비교 광고</strong> 지양</li>
+<li><strong>역사 왜곡</strong> 없이 전승 출처를 투명히</li>
+</ul>
+<hr>
+<p>*StoryLab — concept/brand_story*</p></div></section><section id="sec-04" class="panel"><div class="panel-head"><span class="badge">GrowthSpark</span><h2>SNS·프로모션</h2></div><div class="panel-body markdown-body"><h1>GrowthSpark — SNS·프로모션 실행안</h1>
+<h2>1. 채널 전략</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>채널</th><th>역할</th><th>콘텐츠 유형</th></tr></thead>
+<tbody>
+<tr><td>인스타그램·릴스</td><td>감성·관광 연계</td><td>30–60초 클립, 금오산 연출</td></tr>
+<tr><td>유튜브 숏츠</td><td>알고리즘 확산</td><td>「오늘의 한 소절」 시리즈</td></tr>
+<tr><td>틱톡</td><td>Z세대 도전·밈</td><td>#구미아리랑챌린지 (저작권·예의 가이드 필수)</td></tr>
+</tbody></table></div>
+<h2>2. 캠페인 캘린더 (예시 8주)</h2>
+<ul>
+<li><strong>1–2주</strong>: 티저 — 실루엣·금오산 실루엣만 노출</li>
+<li><strong>3–4주</strong>: 아티스트·전승자 인터뷰 스니펫</li>
+<li><strong>5–6주</strong>: 시민 합창 UGC 모집</li>
+<li><strong>7–8주</strong>: 하이라이트 뮤직 필름 공개</li>
+</ul>
+<h2>3. KPI</h2>
+<ul>
+<li>릴스 평균 조회 <strong>3만 회</strong> (1차 목표)</li>
+<li>UGC 참여 <strong>500건</strong> (해시태그 집계)</li>
+<li>링크 클릭 <strong>CTR 2%</strong> 이상 (랜딩: 체험 예약)</li>
+</ul>
+<h2>4. 협업</h2>
+<ul>
+<li>지역 카페·숙박 <strong>번들 쿠폰 QR</strong>을 영상 하단 고정</li>
+</ul>
+<hr>
+<p>*GrowthSpark — promotion/sns_content*</p></div></section><section id="sec-05" class="panel"><div class="panel-head"><span class="badge">PriceQuant</span><h2>가격·수익</h2></div><div class="panel-body markdown-body"><h1>PriceQuant — 가격·수익 모델</h1>
+<h2>1. 가격 원칙</h2>
+<ul>
+<li><strong>문화 상품</strong>으로서의 접근성(저가 입문 + 프리미엄 심리) 이원화</li>
+<li><strong>역사·전승 가치</strong>를 숫자로 설명할 수 있는 <strong>기부·후원</strong> 채널 병행</li>
+</ul>
+<h2>2. 상품별 가격 밴드 (안)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>상품</th><th>권장 가격대</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>체험 키트 (1인)</td><td>1.5만~2.5만 원</td><td>온라인 무료 배송 임계치 고려</td></tr>
+<tr><td>미니 공연 (팀)</td><td>80만~150만 원 / 회</td><td>거리·시간 가산</td></tr>
+<tr><td>연간 디지털 패스</td><td>3만~5만 원</td><td>오디오·영상 라이브러리</td></tr>
+<tr><td>기업 라이선스</td><td>별도 견적</td><td>B2B 행사·교육</td></tr>
+</tbody></table></div>
+<h2>3. 할인·번들</h2>
+<ul>
+<li><strong>구미 시민 할인 10%</strong> (신뢰·재방문)</li>
+<li>라면축제 기간 <strong>교차 번들</strong>: 축제 입장 확인 시 키트 <strong>15%</strong></li>
+</ul>
+<h2>4. 수익 시뮬레이션 (보수적)</h2>
+<ul>
+<li>키트 연 3,000세트 × 평균 2만 원 = <strong>6천만 원</strong> (채널 마진 전)</li>
+<li>공연 40건 × 평균 100만 원 = <strong>4천만 원</strong></li>
+</ul>
+<hr>
+<p>*PriceQuant — strategy/pricing*</p></div></section><section id="sec-06" class="panel"><div class="panel-head"><span class="badge">LiveCast</span><h2>라이브·연출</h2></div><div class="panel-body markdown-body"><h1>LiveCast — 라이브·현장 연출 전략</h1>
+<h2>1. 라이브 포맷</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>유형</th><th>시간</th><th>목표</th></tr></thead>
+<tbody>
+<tr><td><strong>축제 메인 스테이지</strong></td><td>40분</td><td>관객 몰입·클립 확산</td></tr>
+<tr><td><strong>라이브커머스 (굿즈·키트)</strong></td><td>60분</td><td>한정 굿즈·예약 판매</td></tr>
+<tr><td><strong>밤샘 금요 라이브</strong></td><td>90분</td><td>심야 타깃·채팅 참여</td></tr>
+</tbody></table></div>
+<h2>2. 스크립트 뼈대 (오프닝 5분)</h2>
+<p>1. 호스트 자기소개 + <strong>금오산 실시간 배경</strong> 노출</p>
+<p>2. 「오늘의 한 소절」 라이브 (전문가 1인)</p>
+<p>3. 채팅 질문 2개 반응 → <strong>키트 QR</strong> 자막</p>
+<h2>3. 위기 대응</h2>
+<ul>
+<li>음향 트러블: <strong>무음 자막 + 사전 녹음 백업</strong> 30초 이내 전환</li>
+<li>저작권 질문: <strong>허용 범위 안내 카드</strong> 상시 준비</li>
+</ul>
+<h2>4. KPI</h2>
+<ul>
+<li>동시 시청 <strong>5천 명</strong> (지역 계정 합산)</li>
+<li>라이브 중 <strong>전환율 1.2%</strong> (굿즈·예약)</li>
+</ul>
+<hr>
+<p>*LiveCast — livecommerce/scripts*</p></div></section><section id="sec-07" class="panel"><div class="panel-head"><span class="badge">PersonaLab</span><h2>페르소나 시뮬</h2></div><div class="panel-body markdown-body"><h1>PersonaLab — 페르소나·반응 시뮬레이션</h1>
+<h2>1. 페르소나</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>프로필</th><th>핵심 니즈</th><th>예상 반응</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>서울 20대 여성·첫 구미 방문</td><td>인증샷·짧은 체험</td><td>릴스 각도·「현지인 추천」 민감</td></tr>
+<tr><td>P2</td><td>50대 부부·드라이브 관광</td><td>낮은 학습비용</td><td>해설 자막·의자 있는 공연 선호</td></tr>
+<tr><td>P3</td><td>지역 중학교 교사</td><td>교육 연계·저작권</td><td>교재 링크·단체 할인 문의</td></tr>
+</tbody></table></div>
+<h2>2. 시나리오 테스트</h2>
+<ul>
+<li><strong>A안</strong>: 아리랑 풀버전 15분 → P1 <strong>이탈 위험</strong> (3분 컷 제안)</li>
+<li><strong>B안</strong>: 스토리텔링 3분 + 합창 참여 → <strong>전 페르소나 긍정</strong></li>
+</ul>
+<h2>3. A/B 가설</h2>
+<ul>
+<li>썸네일 A(전통 의상) vs B(금오산 실루트) → B가 클릭 <strong>+18%</strong> 가정</li>
+</ul>
+<h2>4. 리스크 시뮬레이션</h2>
+<ul>
+<li><strong>민감 이슈</strong>: 타 지역 아리랑과의 비교 논란 → FAQ 선배포로 완화</li>
+</ul>
+<hr>
+<p>*PersonaLab — simulation/customer_reactions*</p></div></section><section id="sec-08" class="panel"><div class="panel-head"><span class="badge">JourneyMap</span><h2>고객 여정 CX</h2></div><div class="panel-body markdown-body"><h1>JourneyMap — 고객 여정·터치포인트</h1>
+<h2>1. 여정 단계</h2>
+<p><strong>인지 → 관심 → 방문(온/오프) → 체험 → 공유 → 재방문·추천</strong></p>
+<h2>2. 터치포인트 맵</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>단계</th><th>채널</th><th>최적화 액션</th></tr></thead>
+<tbody>
+<tr><td>인지</td><td>숏폼·기사</td><td>한 줄 슬로건·위치 태그</td></tr>
+<tr><td>관심</td><td>웹·지도</td><td>예약·시간표 랜딩</td></tr>
+<tr><td>방문</td><td>역·주차장</td><td>사인물·QR 해설</td></tr>
+<tr><td>체험</td><td>부스·공연장</td><td>동선 혼잡도 완화·좌석</td></tr>
+<tr><td>공유</td><td>SNS</td><td>공식 해시태그·필터</td></tr>
+<tr><td>재방문</td><td>CRM·뉴스레터</td><td>시즌 알림·기부 영수증</td></tr>
+</tbody></table></div>
+<h2>3. 감정 곡선 (목표)</h2>
+<ul>
+<li>입장 전 <strong>기대↑</strong> → 체험 중 <strong>몰입 피크</strong> → 퇴장 후 <strong>온기 잔존</strong></li>
+</ul>
+<h2>4. CX KPI</h2>
+<ul>
+<li>NPS <strong>+25</strong> (도입 12개월)</li>
+<li>현장 대기시간 <strong>15분 이하</strong> 목표</li>
+</ul>
+<hr>
+<p>*JourneyMap — experience/customer_journey*</p></div></section><section id="sec-09" class="panel"><div class="panel-head"><span class="badge">RecallAI</span><h2>브랜드 기억</h2></div><div class="panel-body markdown-body"><h1>RecallAI — 브랜드 기억·각인 설계</h1>
+<h2>1. 기억 설계 3요소</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>요소</th><th>디자인</th><th>적용</th></tr></thead>
+<tbody>
+<tr><td><strong>시각</strong></td><td>금오 실루엣 + 파형 한 줄</td><td>포스터·썸네일 공통</td></tr>
+<tr><td><strong>청각</strong></td><td>대표 4소절 훅</td><td>벨소리·알림음 라이선스</td></tr>
+<tr><td><strong>언어</strong></td><td>브랜드 한 줄 + 콜앤리스폰스 한 구절</td><td>현수막·자막</td></tr>
+</tbody></table></div>
+<h2>2. 반복 규칙</h2>
+<ul>
+<li>모든 영상 <strong>첫 3초</strong>에 시각 시그니처</li>
+<li><strong>끝 2초</strong>에 음성 훅(짧은 가락)</li>
+</ul>
+<h2>3. 장기 기억 전환</h2>
+<ul>
+<li><strong>연 1회</strong> 「구미 아리랑의 날」 고정 → 캘린더 각인</li>
+<li><strong>스티커·포토존</strong>으로 오프라인 리마인더</li>
+</ul>
+<h2>4. 측정</h2>
+<ul>
+<li><strong>보조 인지율</strong>: 설문 「구미 하면 떠오르는 노래」 자유응답 비율</li>
+<li><strong>브랜드 검색량</strong>: 네이버·구글 트렌드 분기 리포트</li>
+</ul>
+<hr>
+<p>*RecallAI — memory/brand_design*</p></div></section><section id="sec-10" class="panel"><div class="panel-head"><span class="badge">SyncOps</span><h2>통합 실행</h2></div><div class="panel-body markdown-body"><h1>SyncOps — 통합 실행 계획 (12개월)</h1>
+<h2>1. 스쿼드 RACI (요약)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>워크스트림</th><th>주도</th><th>협업</th></tr></thead>
+<tbody>
+<tr><td>콘텐츠·SNS</td><td>GrowthSpark</td><td>StoryLab, RecallAI</td></tr>
+<tr><td>상품·굿즈</td><td>BuildForge</td><td>PriceQuant</td></tr>
+<tr><td>현장·라이브</td><td>LiveCast</td><td>JourneyMap</td></tr>
+<tr><td>데이터·피드백</td><td>MarketPulse</td><td>PersonaLab</td></tr>
+</tbody></table></div>
+<h2>2. 분기 마일스톤</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>분기</th><th>결과물</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>진단·스토리·숏폼 파일럿</td></tr>
+<tr><td>Q2</td><td>키트 시판·라이브 2회</td></tr>
+<tr><td>Q3</td><td>축제 연계·UGC 캠페인</td></tr>
+<tr><td>Q4</td><td>연간 리포트·멤버십 베타</td></tr>
+</tbody></table></div>
+<h2>3. 주간 리듬</h2>
+<ul>
+<li><strong>월</strong>: KPI 리뷰</li>
+<li><strong>수</strong>: 크리에이티브 싱크</li>
+<li><strong>금</strong>: 현장·안전 체크리스트</li>
+</ul>
+<h2>4. 의사결정 게이트</h2>
+<ul>
+<li>예산 <strong>500만 원</strong> 초과 시 Nexus 승인 절차</li>
+</ul>
+<hr>
+<p>*SyncOps — orchestration/execution_plans*</p></div></section><section id="sec-11" class="panel"><div class="panel-head"><span class="badge">Nexus</span><h2>최종 통합 전략</h2></div><div class="panel-body markdown-body"><h1>Nexus — 구미 아리랑 MarqStack 통합 전략 (요약본)</h1>
+<h2>1. 비전</h2>
+<p>구미 아리랑을 <strong>살아 있는 도시 문화 OS</strong>로 승격시키고, 관광·교육·디지털이 만나는 <strong>대표 민요 IP</strong>로 자리매김함.</p>
+<h2>2. 전략 축</h2>
+<p>1. <strong>차별화</strong>: 「금오산 바람에 실린, 구미 사람의 아리랑」에 집약된 서사</p>
+<p>2. <strong>동선</strong>: 라면축제·금오산 등 기존 유입과 <strong>QR·시즌 캠페인</strong>으로 연결</p>
+<p>3. <strong>수익</strong>: 키트·공연·패스의 <strong>3층 가격</strong>과 기업 라이선스</p>
+<p>4. <strong>기억</strong>: 시청·청각·언어 시그니처의 <strong>반복 규칙</strong></p>
+<h2>3. 통합 KPI</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>영역</th><th>지표</th><th>목표(1차)</th></tr></thead>
+<tbody>
+<tr><td>인지</td><td>브랜드 검색·해시태그</td><td>전년 대비 +30%</td></tr>
+<tr><td>참여</td><td>UGC·체험 예약</td><td>UGC 500건</td></tr>
+<tr><td>수익</td><td>키트+공연+패스</td><td>시뮬레이션 상위 밴드 달성</td></tr>
+<tr><td>만족</td><td>NPS</td><td>+25</td></tr>
+</tbody></table></div>
+<h2>4. 리스크</h2>
+<ul>
+<li>저작권·전승 윤리 → <strong>가이드라인·FAQ</strong> 상시 개정</li>
+<li>타 지역과 비교 논란 → <strong>존중·협력</strong> 메시지 원칙</li>
+</ul>
+<h2>5. 다음 액션 (30일)</h2>
+<p>1. 브랜드 한 줄·시각 시그니처 확정</p>
+<p>2. 숏폼 6편 제작·랜딩 1개</p>
+<p>3. 키트 BOM·단가 확정</p>
+<p>4. 라이브 1회 리허설</p>
+<hr>
+<p>*Nexus — final_output — 전사 통합 승인용 요약*</p></div></section>
+</main>
+<footer>
+  구미 아리랑 MarqStack · 산출 MD는 동일 폴더 내 · <code>python3 build_dashboard.py</code>로 HTML 재생성
+</footer>
+</div>
+</div>
+</body>
+</html>
